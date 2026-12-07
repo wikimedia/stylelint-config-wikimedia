@@ -1,0 +1,30 @@
+// Each @stylistic/less/* disable below must fire, so Less keeps the CSS whitespace rules.
+@import 'mediawiki.skin.variables.less';
+
+.mw-a {
+	/* stylelint-disable-next-line @stylistic/less/indentation */
+  color: @color-base;
+	/* stylelint-disable-next-line @stylistic/less/string-quotes */
+	font-family: "Arial", sans-serif;
+	/* stylelint-disable-next-line @stylistic/less/function-parentheses-space-inside */
+	margin: calc(1em + 2px) 0;
+	/* stylelint-disable-next-line @stylistic/less/color-hex-case */
+	border-color: #FFF;
+	/* stylelint-disable-next-line @stylistic/less/no-multiple-whitespaces */
+	padding: 1px  2px;
+	/* stylelint-disable-next-line @stylistic/less/declaration-block-semicolon-space-before, @stylistic/less/declaration-block-semicolon-newline-before */
+	top: 0 ;
+
+	/* stylelint-disable-next-line @stylistic/less/media-feature-parentheses-space-inside */
+	@media (min-width: @min-width-breakpoint-tablet) {
+		/* stylelint-disable-next-line @stylistic/less/selector-attribute-brackets-space-inside */
+		a[href] {
+			left: 0;
+		}
+	}
+}
+
+// stylelint-disable-next-line @stylistic/less/block-opening-brace-space-before
+.mw-b{
+	.mixin( @a, @b );
+}

@@ -1,5 +1,5 @@
 {
-	"extends": "../../../mediawiki",
+	"extends": "../../../mediawiki.js",
 	"rules": {
 		"wikimedia/selector-class-prefix": [ true, {
 			"removePrefixes": [ "ext" ],

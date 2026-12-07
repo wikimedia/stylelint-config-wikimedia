@@ -3,7 +3,9 @@
 /* Use JSON-style double quotes */
 /* eslint quotes: ["error", "double"] */
 /* eslint quote-props: ["error", "always"] */
-module.exports = {
+const stylisticPreset = require( "@stylistic/stylelint-config" );
+
+const config = {
 	"extends": [
 		"stylelint-config-recommended",
 		"@stylistic/stylelint-config"
@@ -36,13 +38,12 @@ module.exports = {
 		"@stylistic/block-closing-brace-empty-line-before": "never",
 		"@stylistic/block-closing-brace-newline-after": "always",
 		"@stylistic/block-closing-brace-newline-before": "always-multi-line",
-		"@stylistic/block-closing-brace-space-after": "always-single-line",
 		"@stylistic/block-closing-brace-space-before": "always-single-line",
 
 		"@stylistic/block-opening-brace-newline-after": "always",
 		"@stylistic/block-opening-brace-newline-before": "always-single-line",
 		"@stylistic/block-opening-brace-space-after": "always-single-line",
-		"@stylistic/block-opening-brace-space-before": "always",
+		"@stylistic/block-opening-brace-space-before": "always-multi-line",
 
 		"@stylistic/color-hex-case": "lower",
 		"color-hex-length": "short",
@@ -62,10 +63,10 @@ module.exports = {
 		"@stylistic/declaration-block-semicolon-newline-before": "never-multi-line",
 		"@stylistic/declaration-block-semicolon-space-after": "always-single-line",
 		"@stylistic/declaration-block-semicolon-space-before": "never",
-		"declaration-block-single-line-max-declarations": 1,
+		"@stylistic/declaration-block-single-line-max-declarations": 1,
 		"@stylistic/declaration-block-trailing-semicolon": "always",
 
-		"@stylistic/declaration-colon-space-after": "always",
+		"@stylistic/declaration-colon-space-after": "always-single-line",
 		"@stylistic/declaration-colon-space-before": "never",
 		"declaration-empty-line-before": [ "never", {
 			"ignore": [
@@ -102,12 +103,12 @@ module.exports = {
 		"function-disallowed-list": "rgb",
 		"@stylistic/function-comma-newline-after": "never-multi-line",
 		"@stylistic/function-comma-newline-before": "never-multi-line",
-		"@stylistic/function-comma-space-after": "always",
+		"@stylistic/function-comma-space-after": "always-single-line",
 		"@stylistic/function-comma-space-before": "never",
 		"@stylistic/function-max-empty-lines": 0,
 		"function-name-case": "lower",
 		"@stylistic/function-parentheses-newline-inside": "never-multi-line",
-		"@stylistic/function-parentheses-space-inside": "always",
+		"@stylistic/function-parentheses-space-inside": "always-single-line",
 		"function-url-no-scheme-relative": true,
 		"function-url-quotes": "never",
 		"@stylistic/function-whitespace-after": "always",
@@ -127,6 +128,7 @@ module.exports = {
 		"@stylistic/media-query-list-comma-space-after": "always-single-line",
 		"@stylistic/media-query-list-comma-space-before": "never",
 
+		"@stylistic/no-multiple-whitespaces": true,
 		"no-unknown-animations": true,
 
 		"media-query-no-invalid": null,
@@ -233,3 +235,19 @@ module.exports = {
 		}
 	]
 };
+
+// Files parsed with postcss-less are only checked by the @stylistic/less/* copies of the rules.
+// The preset sets them for *.less only, so copy its rules too, for *.vue.
+const lessStylisticRules = {
+	...stylisticPreset.defineStylistic( { "syntax": "less", "rules": stylisticPreset.rules } ),
+	...Object.fromEntries(
+		Object.entries( config.rules )
+			.filter( ( [ name ] ) => name.startsWith( "@stylistic/" ) )
+			.map( ( [ name, value ] ) => [ name.replace( "@stylistic/", "@stylistic/less/" ), value ] )
+	)
+};
+config.overrides
+	.filter( ( override ) => override.customSyntax === "postcss-less" )
+	.forEach( ( override ) => Object.assign( override.rules, lessStylisticRules ) );
+
+module.exports = config;

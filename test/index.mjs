@@ -26,6 +26,11 @@ QUnit.module( 'package.json', () => {
 	} );
 } );
 
+// The @stylistic/less/* rules copy the @stylistic/* settings, so they share their coverage.
+function toCoreStylisticName( rule ) {
+	return rule.replace( /^@stylistic\/less\//, '@stylistic/' );
+}
+
 [ 'default', 'mediawiki', 'basic', 'modern' ].forEach( ( configName ) => {
 	QUnit.module( `${ configName } config`, () => {
 		const fixturesDir = path.resolve( import.meta.dirname, `fixtures/${ configName }` );
@@ -60,6 +65,19 @@ QUnit.module( 'package.json', () => {
 				assert.false( validFixtures.includes( 'stylelint-disable' ), `No disables found in valid ${ ext } fixtures` );
 			} );
 
+			// Only the default fixtures load the @stylistic rules.
+			QUnit[ configName === 'default' ? 'test' : 'skip' ]( `Less stylistic rules match the CSS ones in ${ ext }`, async ( assert ) => {
+				const cssRules = ( await stylelint.resolveConfig( fixturesDir + '/invalid.css' ) ).rules;
+				const rules = ( await stylelint.resolveConfig( fixturesDir + '/invalid' + ext ) ).rules;
+				Object.keys( cssRules )
+					.filter( ( rule ) => rule.startsWith( '@stylistic/' ) )
+					.forEach( ( rule ) => {
+						const lessRule = rule.replace( '@stylistic/', '@stylistic/less/' );
+						const expected = ext === '.css' ? undefined : cssRules[ rule ];
+						assert.deepEqual( rules[ lessRule ], expected, `'${ lessRule }' in ${ ext }` );
+					} );
+			} );
+
 			QUnit.test( `Rules are covered in ${ ext }`, ( assert ) => {
 				const done = assert.async();
 
@@ -72,11 +90,12 @@ QUnit.module( 'package.json', () => {
 					}
 
 					Object.keys( rules ).forEach( ( rule ) => {
-						const ruleValueIndex = rule + JSON.stringify( rules[ rule ] );
+						const coveredName = toCoreStylisticName( rule );
+						const ruleValueIndex = coveredName + JSON.stringify( rules[ rule ] );
 						// Disabled rules are covered later
 						if ( isEnabled( rule ) && !tested[ ruleValueIndex ] ) {
 							// eslint-disable-next-line security/detect-non-literal-regexp
-							const disableRulePattern = new RegExp( `(/[/*]|<!--|#) (skip-)?stylelint-disable((-next)?-line)? ([a-z-/@]+, ?)*?${ rule }($|[^a-z-/])` );
+							const disableRulePattern = new RegExp( `(/[/*]|<!--|#) (skip-)?stylelint-disable((-next)?-line)? ([a-z-/@]+, ?)*?${ coveredName }($|[^a-z-/])` );
 							assert.true( disableRulePattern.test( invalidFixtures ), `Rule '${ rule }' is covered in invalid fixture` );
 							tested[ ruleValueIndex ] = true;
 						}
@@ -84,7 +103,7 @@ QUnit.module( 'package.json', () => {
 
 					Object.keys( rules ).forEach( ( rule ) => {
 						// eslint-disable-next-line security/detect-non-literal-regexp
-						const enableRulePattern = new RegExp( `Off: ${ rule }($|[^a-z-])` );
+						const enableRulePattern = new RegExp( `Off: ${ toCoreStylisticName( rule ) }($|[^a-z-])` );
 						if ( !isEnabled( rule ) ) {
 							assert.true( enableRulePattern.test( validFixtures ), `Rule '${ rule }' is covered as "off" in valid fixture` );
 						} else {

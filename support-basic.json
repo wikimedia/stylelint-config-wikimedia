@@ -1,6 +1,6 @@
 {
 	"extends": [
-		"./index",
-		"./support-basic-rules"
+		"./index.js",
+		"./support-basic-rules.js"
 	]
 }

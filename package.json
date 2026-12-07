@@ -47,13 +47,13 @@
 		"test": "qunit && npm run lint"
 	},
 	"dependencies": {
-		"@stylistic/stylelint-config": "5.0.0",
-		"@stylistic/stylelint-plugin": "5.1.0",
+		"@stylistic/stylelint-config": "6.1.0",
+		"@stylistic/stylelint-plugin": "6.0.2",
 		"browserslist-config-wikimedia": "0.9.0",
 		"postcss-html": "2.0.1",
 		"postcss-less": "8.1.0",
-		"stylelint": "17.6.0",
-		"stylelint-config-recommended": "18.0.0",
+		"stylelint": "18.2.0",
+		"stylelint-config-recommended": "19.1.0",
 		"stylelint-no-unsupported-browser-features": "8.1.2"
 	},
 	"devDependencies": {
