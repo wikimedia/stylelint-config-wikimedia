@@ -54,7 +54,7 @@
 		"postcss-less": "8.1.0",
 		"stylelint": "17.6.0",
 		"stylelint-config-recommended": "18.0.0",
-		"stylelint-no-unsupported-browser-features": "8.1.1"
+		"stylelint-no-unsupported-browser-features": "8.1.2"
 	},
 	"devDependencies": {
 		"eslint-config-wikimedia": "0.32.6",
