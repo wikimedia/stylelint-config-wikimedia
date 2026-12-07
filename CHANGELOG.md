@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.21.0 / 2026-12-07
+* [BREAKING CHANGE] Upgrade postcss-less from 7.0.1 to 8.1.0 (Ed Sanders)
+* [BREAKING CHANGE] Upgrade Stylelint to v18, with @stylistic 6 and stylelint-config-recommended 19 (Ed Sanders)
+
+—
+* Upgrade stylelint-no-unsupported-browser-features from 8.1.1 to 8.1.2 (Ed Sanders)
+* Upgrade postcss-html from 1.8.1 to 2.0.1 (Ed Sanders)
+
 ## 0.20.1 / 2026-11-13
 * Rule fix: Add `additionalPatterns` to `wikimedia/selector-class-prefix` (Ed Sanders)
 * Rule fix: Add `removePrefixes` to `wikimedia/selector-class-prefix` (Ed Sanders)
