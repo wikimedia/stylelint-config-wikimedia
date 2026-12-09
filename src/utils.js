@@ -6,7 +6,14 @@ function deepCopy( obj ) {
 }
 
 function getBasicOverrides() {
-	return deepCopy( require( '../index' ).overrides );
+	const overrides = deepCopy( require( '../index' ).overrides );
+	// The support-* rule configs do not load the @stylistic plugin.
+	overrides.forEach( ( override ) => {
+		Object.keys( override.rules || {} )
+			.filter( ( rule ) => rule.startsWith( '@stylistic/' ) )
+			.forEach( ( rule ) => delete override.rules[ rule ] );
+	} );
+	return overrides;
 }
 
 /**

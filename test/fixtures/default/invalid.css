@@ -55,8 +55,13 @@ span {
 
 } /* stylelint-disable-line @stylistic/block-closing-brace-empty-line-before */
 
-/* stylelint-disable-next-line @stylistic/block-closing-brace-newline-after, @stylistic/block-closing-brace-space-after, @stylistic/block-closing-brace-space-before, @stylistic/block-opening-brace-newline-after, @stylistic/block-opening-brace-newline-before, @stylistic/block-opening-brace-space-after, @stylistic/block-opening-brace-space-before */
+/* stylelint-disable-next-line @stylistic/block-closing-brace-newline-after, @stylistic/block-closing-brace-space-before, @stylistic/block-opening-brace-newline-after, @stylistic/block-opening-brace-newline-before, @stylistic/block-opening-brace-space-after */
 .a{color: #fff;}.b{color: #fff;}
+
+/* stylelint-disable-next-line @stylistic/block-opening-brace-space-before */
+.c-brace{
+	color: #fff;
+}
 
 .b2 {
 	/* stylelint-disable-next-line @stylistic/block-closing-brace-newline-before */
@@ -122,7 +127,7 @@ span {
 	color: #000; /* stylelint-disable-line declaration-empty-line-before */
 }
 
-/* stylelint-disable-next-line declaration-block-single-line-max-declarations, @stylistic/declaration-block-semicolon-space-after, @stylistic/declaration-block-semicolon-newline-after, @stylistic/block-opening-brace-newline-before, @stylistic/block-opening-brace-newline-after, @stylistic/block-closing-brace-space-after */
+/* stylelint-disable-next-line @stylistic/declaration-block-single-line-max-declarations, @stylistic/declaration-block-semicolon-space-after, @stylistic/declaration-block-semicolon-newline-after, @stylistic/block-opening-brace-newline-before, @stylistic/block-opening-brace-newline-after */
 .i { margin: 0;padding: 0; }
 
 .j {
@@ -144,7 +149,9 @@ span {
 	color: rgb( 0, 0, 0 );
 	/* stylelint-disable-next-line function-calc-no-unspaced-operator, @stylistic/function-parentheses-space-inside */
 	top: calc(1pxx+2pxx);
-	/* stylelint-disable-next-line declaration-property-value-no-unknown, @stylistic/function-comma-newline-after, @stylistic/function-comma-newline-before, @stylistic/function-comma-space-after, @stylistic/function-comma-space-before, @stylistic/function-parentheses-space-inside, @stylistic/function-max-empty-lines, @stylistic/value-list-max-empty-lines, @stylistic/declaration-colon-newline-after */
+	/* stylelint-disable-next-line @stylistic/function-comma-space-after */
+	transform: translate( 1px,2px );
+	/* stylelint-disable-next-line declaration-property-value-no-unknown, @stylistic/function-comma-newline-after, @stylistic/function-comma-newline-before, @stylistic/function-comma-space-before, @stylistic/function-max-empty-lines, @stylistic/value-list-max-empty-lines, @stylistic/declaration-colon-newline-after */
 	transform: translate(1 ,
 
 	1 ); /* stylelint-disable-line @stylistic/function-parentheses-newline-inside */
@@ -289,7 +296,7 @@ a:nth-child( 0n+0 ) {
 }
 
 .u {
-	/* stylelint-disable-next-line declaration-property-value-no-unknown, @stylistic/string-quotes, @stylistic/declaration-colon-newline-after */
+	/* stylelint-disable-next-line value-no-invalid, @stylistic/string-quotes, @stylistic/declaration-colon-newline-after */
 	content: "a
 	b";
 	/* stylelint-disable-next-line time-min-milliseconds */
@@ -310,8 +317,26 @@ a:nth-child( 0n+0 ) {
 }
 
 .v {
-	/* stylelint-disable-next-line declaration-property-value-no-unknown, annotation-no-unknown */
+	/* stylelint-disable-next-line value-no-invalid, annotation-no-unknown */
 	color: #000 !imprtant;
+}
+
+/* stylelint-disable-next-line at-charset-rule-no-invalid */
+@charset 'utf-8';
+
+/* stylelint-disable-next-line selector-no-deprecated */
+a:matches( b ) {
+	color: #fff;
+}
+
+/* stylelint-disable-next-line selector-no-invalid */
+b::before::after {
+	color: #fff;
+}
+
+/* stylelint-disable-next-line selector-no-unmatchable */
+.a :host {
+	color: #fff;
 }
 
 .last {
