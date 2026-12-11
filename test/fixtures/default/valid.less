@@ -2,6 +2,12 @@ div {
 	// Off: function-no-unknown
 	color: lighten( #fc0, 50% );
 
+	// Off: value-no-invalid
+	margin: 0 @spacing-25;
+	width: calc( 100% - ( @spacing-12 / 2 ) );
+	background-image: linear-gradient( @color-a, @color-b );
+	height: ~'calc( 100% - 2em )';
+
 	// Off: @stylistic/max-line-length
 	content: 'hello this is a very silly, indeed ludicrously long line of text that would get set as the content block for something mostly to test out the line length';
 }

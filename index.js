@@ -200,6 +200,8 @@ const config = {
 				"function-no-unknown": null,
 				// Less supports additional media features, rule only applies to CSS.
 				"media-feature-name-value-no-unknown": null,
+				// Less variables, operations and escapes in values are not valid CSS.
+				"value-no-invalid": null,
 				// Less imports can go anywhere.
 				"no-invalid-position-at-import-rule": null
 			}
@@ -226,7 +228,9 @@ const config = {
 				// Less functions are not supported by this rule.
 				"function-no-unknown": null,
 				// Less supports additional media features, rule only applies to CSS.
-				"media-feature-name-value-no-unknown": null
+				"media-feature-name-value-no-unknown": null,
+				// Less variables, operations and escapes in values are not valid CSS.
+				"value-no-invalid": null
 			}
 		},
 		{
