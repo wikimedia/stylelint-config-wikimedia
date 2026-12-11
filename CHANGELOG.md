@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.21.1 / 2026-12-11
+* Disable `value-no-invalid` for Less and Vue files (James D. Forrester)
+
+—
+* build: Add Node 26, drop Node 20 testing (James D. Forrester)
+
 ## 0.21.0 / 2026-12-07
 * [BREAKING CHANGE] Upgrade postcss-less from 7.0.1 to 8.1.0 (Ed Sanders)
 * [BREAKING CHANGE] Upgrade Stylelint to v18, with @stylistic 6 and stylelint-config-recommended 19 (Ed Sanders)
