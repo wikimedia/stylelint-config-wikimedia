@@ -25,4 +25,5 @@
 	/* Off: declaration-property-value-no-unknown */
 	/* Off: function-no-unknown */
 	/* Off: media-feature-name-value-no-unknown */
+	/* Off: value-no-invalid */
 </style>
